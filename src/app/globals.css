@@ -43,6 +43,7 @@
 .fb-btn:active {
   transform: scale(0.96);
 }
+
 /* Filter বাটনের জন্য সবসময় রঙ-বেরঙের গ্লো ও ক্লিক অ্যানিমেশন */
 @keyframes filterRgbGlow {
   0% {
@@ -75,11 +76,13 @@
 .filter-rgb-btn:active {
   transform: scale(0.88);
 }
-/* Hide Netlify floating badge */
-iframe[src*="netlify"],
-a[href*="netlify.com"] {
-  display: none !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
 
+/* শুধুমাত্র মোবাইলের নিচের মেনু বারটিকে ব্যাজটির ঠিক উপরে তোলা (পিসি বা ট্যাবলেটে কোনো প্রভাব পড়বে না) */
+@media (max-width: 767px) {
+  nav.fixed.bottom-0,
+  div.fixed.bottom-0,
+  footer.fixed.bottom-0 {
+    bottom: 34px !important;
+    z-index: 9999 !important;
+  }
+}
