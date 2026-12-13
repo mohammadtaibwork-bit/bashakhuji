@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@keyframes fbModalPop {
+  0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes fbSlideLeft {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes fbReactionPop {
+  0% { opacity: 0; transform: translateY(12px) scale(0.6); }
+  70% { opacity: 1; transform: translateY(-4px) scale(1.06); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.fb-modal-animate {
+  animation: fbModalPop 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fb-drawer-left {
+  animation: fbSlideLeft 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.fb-reaction-dock {
+  animation: fbReactionPop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.fb-reaction-item {
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fb-reaction-item:hover {
+  transform: translateY(-10px) scale(1.45);
+}
+
+.fb-btn {
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.fb-btn:active {
+  transform: scale(0.96);
+}
+/* Filter বাটনের জন্য সবসময় রঙ-বেরঙের গ্লো ও ক্লিক অ্যানিমেশন */
+@keyframes filterRgbGlow {
+  0% {
+    box-shadow: 0 0 8px rgba(35, 116, 225, 0.65), 0 0 16px rgba(56, 189, 248, 0.35);
+    border-color: #2374E1;
+  }
+  33% {
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.7), 0 0 18px rgba(236, 72, 153, 0.4);
+    border-color: #A855F7;
+  }
+  66% {
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.7), 0 0 18px rgba(245, 158, 11, 0.4);
+    border-color: #10B981;
+  }
+  100% {
+    box-shadow: 0 0 8px rgba(35, 116, 225, 0.65), 0 0 16px rgba(56, 189, 248, 0.35);
+    border-color: #2374E1;
+  }
+}
+
+.filter-rgb-btn {
+  animation: filterRgbGlow 3.2s infinite ease-in-out;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.2s ease;
+}
+
+.filter-rgb-btn:hover {
+  transform: scale(1.06);
+}
+
+.filter-rgb-btn:active {
+  transform: scale(0.88);
+}
