@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "BashaKhuji - Find Home & Mess",
   description: "Find Your Dream Home, Mess Seat & Property in Bangladesh",
+  icons: { icon: '/icon' },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
