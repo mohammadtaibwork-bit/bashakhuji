@@ -75,3 +75,11 @@
 .filter-rgb-btn:active {
   transform: scale(0.88);
 }
+/* Hide Netlify floating badge */
+iframe[src*="netlify"],
+a[href*="netlify.com"] {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
