@@ -28,7 +28,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <script
           dangerouslySetInnerHTML={{
-            __html: `if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }`,
+            __html: `
+              if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/sw.js'); }
+              const hideNetlifyBadge = () => {
+                document.querySelectorAll('div, a, iframe, aside').forEach((el) => {
+                  const txt = (el.innerText || '').toLowerCase();
+                  const href = (el.getAttribute('href') || '').toLowerCase();
+                  if ((txt.includes('powered by netlify') && txt.length < 40) || href.includes('netlify.com')) {
+                    el.remove();
+                  }
+                });
+              };
+              hideNetlifyBadge();
+              new MutationObserver(hideNetlifyBadge).observe(document.documentElement, { childList: true, subtree: true });
+            `,
           }}
         />
       </body>
